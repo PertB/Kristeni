@@ -8,6 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 
 add_subdirectory(Source/Data)
+add_subdirectory(Source/Math)
 
 if(KRISTENI_BUILD_TESTS)
     enable_testing()
