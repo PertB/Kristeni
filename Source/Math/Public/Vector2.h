@@ -23,18 +23,50 @@ namespace Kristeni::Math
         {
         }
 
+        [[nodiscard]] T Cross(const TVector2<T>& V) const
+        {
+            return {X * V.Y - Y * V.X};
+        }
+
+        [[nodiscard]] T Dot(const TVector2<T>& V) const
+        {
+            return {X * V.X + Y * V.Y};
+        }
+
+
+        [[nodiscard]] TVector2<T> operator+(const TVector2<T>& V) const
+        {
+            return {X + V.X, Y + V.Y};
+        }
+
+        TVector2<T> operator+=(const TVector2<T>& V)
+        {
+            X += V.X, Y += V.Y;
+            return *this;
+        }
+
+        [[nodiscard]] TVector2<T> operator-(const TVector2<T>& V) const
+        {
+            return {X - V.X, Y - V.Y};
+        }
+
+        TVector2<T> operator-=(const TVector2<T>& V)
+        {
+           X -= V.X, Y -= V.Y;
+           return *this;
+        }
+
         [[nodiscard]] bool operator==(const TVector2<T>& V) const
         {
             return X == V.X && Y == V.Y;
         }
 
+        static void DiagnosticCheckNan()
+        {
+            assert(!std::isnan(X) && !std::isnan(Y));
+        }
 
     };
-
-
-
-
-
 
 }
 

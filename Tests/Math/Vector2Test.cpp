@@ -35,6 +35,70 @@ TEST(Vector2Test, OperatorEqual)
     EXPECT_FALSE(V1 == V3);
 }
 
+TEST(Vector2Test, OperatorPlus)
+{
+    const Kristeni::Math::TVector2<double> V1(1.1, -3.0);
+    const Kristeni::Math::TVector2<double> V2(1.1, 5.0);
+
+    const Kristeni::Math::TVector2<double> V3 = V1 + V2;
+
+    EXPECT_DOUBLE_EQ(V3.X, 2.2);
+    EXPECT_DOUBLE_EQ(V3.Y, 2.0);
+}
+
+TEST(Vector2Test, OperatorPlusEqual)
+{
+    const Kristeni::Math::TVector2<double> V1(1.1, -3.0);
+    Kristeni::Math::TVector2<double> V2(2.1, 5.0);
+
+    V2 += V1;
+
+    EXPECT_DOUBLE_EQ(V2.X, 3.2);
+    EXPECT_DOUBLE_EQ(V2.Y, 2.0);
+}
+
+TEST(Vector2Test, OperatorMinus)
+{
+    const Kristeni::Math::TVector2<double> V1(3.1, -3.0);
+    const Kristeni::Math::TVector2<double> V2(1.1, 5.0);
+
+    const Kristeni::Math::TVector2<double> V3 = V1 - V2;
+
+    EXPECT_DOUBLE_EQ(V3.X, 2.0);
+    EXPECT_DOUBLE_EQ(V3.Y, -8.0);
+}
+
+TEST(Vector2Test, OperatorMinusEqual)
+{
+    const Kristeni::Math::TVector2<double> V1(3.1, -3.0);
+    Kristeni::Math::TVector2<double> V2(1.1, 5.0);
+
+     V2 -= V1;
+
+    EXPECT_DOUBLE_EQ(V2.X, -2.0);
+    EXPECT_DOUBLE_EQ(V2.Y, 8.0);
+}
+
+TEST(Vector2Test, Cross)
+{
+    const Kristeni::Math::TVector2<double> V1(3.1, -3.0);
+    const Kristeni::Math::TVector2<double> V2(1.1, 5.0);
+
+    double C = V1.Cross(V2);
+
+    EXPECT_DOUBLE_EQ(C, 18.8);
+}
+
+TEST(Vector2Test, Dot)
+{
+    const Kristeni::Math::TVector2<double> V1(3.1, -3.0);
+    const Kristeni::Math::TVector2<double> V2(1.1, 5.0);
+
+    double C = V1.Dot(V2);
+
+    EXPECT_DOUBLE_EQ(C, -11.59);
+}
+
 
 
 
