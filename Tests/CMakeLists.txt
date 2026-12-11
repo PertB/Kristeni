@@ -14,12 +14,12 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 add_executable(KristeniTests
-        Core/CoreTest.cpp
+        Data/DataTest.cpp
 )
 
 target_link_libraries(KristeniTests
         PRIVATE
-        Kristeni::Core
+        Kristeni::Data
         GTest::gtest_main
 )
 

@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 
-add_subdirectory(Source/Core)
+add_subdirectory(Source/Data)
 
 if(KRISTENI_BUILD_TESTS)
     enable_testing()

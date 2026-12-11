@@ -3,13 +3,15 @@
 // Part of the Kristeni® project.
 // Created by Stoyan Dimitrov on 2026-12-11.
 //
-#include "../Public/Core.h"
+#pragma once
 
 
-Core::Core()
+class Data
 {
-}
+public:
+    Data();
 
-Core::~Core()
-{
-}
+    ~Data();
+
+private:
+};

@@ -50,7 +50,7 @@
         "strategy": "set"
       },
       "toolset": {
-        "value": "v145,host=x64,version=14.50",
+        "value": "v145,host=x64,version=14.52",
         "strategy": "set"
       },
       "condition": {
