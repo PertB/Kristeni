@@ -4,6 +4,7 @@
 // Created by Stoyan Dimitrov on 2026-12-11.
 //
 #pragma once
+
 #include <type_traits>
 
 namespace Kristeni::Math
