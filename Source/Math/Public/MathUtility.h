@@ -7,6 +7,7 @@
 #pragma once
 
 #include <cmath>
+#include <limits>
 
 namespace Kristeni::Math
 {
@@ -32,6 +33,13 @@ namespace Kristeni::Math
 
     template<>
     inline constexpr double K_SMALL_NUMBER<double> = K_DOUBLE_SMALL_NUMBER;
+
+    template<typename T>
+    inline constexpr T K_MAX = std::numeric_limits<T>::max();
+
+    template<typename T>
+    inline constexpr T K_MIN = std::numeric_limits<T>::lowest();
+
 
 
     template<typename T>
