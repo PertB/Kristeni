@@ -1,0 +1,14 @@
+{
+  "name": "kristeni",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "hello-imgui",
+      "features": [
+        "glfw-binding",
+        "opengl3-binding"
+      ]
+    },
+    "implot"
+  ]
+}

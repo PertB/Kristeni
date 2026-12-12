@@ -2,6 +2,7 @@
 add_library(KristeniMath STATIC)
 add_library(Kristeni::Math ALIAS KristeniMath)
 
+target_link_libraries(KristeniMath PUBLIC Kristeni::Core)
 
 target_sources(KristeniMath
         PRIVATE

@@ -65,7 +65,6 @@ namespace Kristeni::Math::Algorithms
             SortedPoints.push_back(&Point);
         }
 
-
         std::ranges::sort(SortedPoints, [](const auto& A, const auto& B)
         {
             if (A->Y < B->Y)
@@ -82,13 +81,17 @@ namespace Kristeni::Math::Algorithms
             return false;
         });
 
-        TType Dx = (MaxX- MinX) * kPaddingFactor;
+        TType Dx = (MaxX - MinX) * kPaddingFactor;
         TType Dy = (MaxY - MinY) * kPaddingFactor;
+
+        LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx);
+        LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy);
+
 
         Head->X = SortedPoints[0]->X - Dx;
         Head->Y = SortedPoints[0]->Y - Dy;
 
-        Tail->X = SortedPoints[SortedPoints.size() - 1]->X + Dx;
-        Tail->Y = SortedPoints[SortedPoints.size() - 1]->Y - Dy;
+        Tail->X = MaxX + Dx;
+        Tail->Y = SortedPoints[0]->Y - Dy;
     }
 }

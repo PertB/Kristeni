@@ -20,6 +20,23 @@
         "KRISTENI_BUILD_SANDBOX": "ON"
       }
     },
+
+    {
+      "name": "Visualizer-Debug",
+      "inherits": "base",
+      "generator": "Visual Studio 18 2026",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "KRISTENI_BUILD_TESTS": "OFF",
+        "KRISTENI_BUILD_SANDBOX": "OFF",
+        "KRISTENI_BUILD_VISUALIZER": "ON"
+      }
+    },
+
     {
       "name": "Unreal-Debug",
       "inherits": "base",
@@ -53,6 +70,13 @@
       "name": "Debug",
       "configurePreset": "Debug"
     },
+
+    {
+      "name": "Visualizer-Debug",
+      "configurePreset": "Visualizer-Debug",
+      "configuration": "Debug"
+    },
+
     {
       "name": "Unreal-Debug",
       "configurePreset": "Unreal-Debug",

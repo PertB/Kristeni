@@ -23,6 +23,16 @@ install(
         DESTINATION Include
 )
 
+option(
+        KRISTENI_BUILD_VISUALIZER
+        "Build the Kristeni visualizer"
+        OFF
+)
+
+if(KRISTENI_BUILD_VISUALIZER)
+    add_subdirectory(Source/Visualizer)
+endif()
+
 if(KRISTENI_BUILD_SANDBOX)
     add_subdirectory(Source/Sandbox)
 endif()
