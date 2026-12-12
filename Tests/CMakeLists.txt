@@ -13,6 +13,11 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(googletest)
 
+add_compile_definitions(
+        $<$<CONFIG:Debug>:KRISTENI_DEBUG=1>
+)
+
+
 add_executable(KristeniTests
         Math/Vector2Test.cpp
         Math/MathUtilityTest.cpp

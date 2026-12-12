@@ -5,44 +5,23 @@
     {
       "name": "base",
       "hidden": true,
-      "generator": "Ninja",
       "binaryDir": "${sourceDir}/Build/${presetName}",
       "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "KRISTENI_BUILD_TESTS": "ON"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
       "name": "Debug",
       "inherits": "base",
+      "generator": "Ninja",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "KRISTENI_BUILD_TESTS": "ON",
+        "KRISTENI_BUILD_SANDBOX": "ON"
       }
     },
     {
-      "name": "Release",
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      }
-    },
-    {
-      "name": "RelWithDebInfo",
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
-      }
-    },
-    {
-      "name": "MinSizeRel",
-      "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "MinSizeRel"
-      }
-    },
-    {
-      "name": "unreal-base",
-      "hidden": true,
+      "name": "Unreal-Debug",
       "inherits": "base",
       "generator": "Visual Studio 18 2026",
       "architecture": {
@@ -60,21 +39,8 @@
       },
       "cacheVariables": {
         "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
-        "KRISTENI_BUILD_TESTS": "OFF"
-      }
-    },
-    {
-      "name": "Unreal-Development",
-      "inherits": "unreal-base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
-      }
-    },
-    {
-      "name": "Unreal-Shipping",
-      "inherits": "unreal-base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "KRISTENI_BUILD_TESTS": "OFF",
+        "KRISTENI_BUILD_SANDBOX": "OFF"
       }
     }
   ],
@@ -85,37 +51,14 @@
       "configurePreset": "Debug"
     },
     {
-      "name": "Release",
-      "configurePreset": "Release"
-    },
-    {
-      "name": "RelWithDebInfo",
-      "configurePreset": "RelWithDebInfo"
-    },
-    {
-      "name": "MinSizeRel",
-      "configurePreset": "MinSizeRel"
-    },
-    {
-      "name": "unreal-build-base",
-      "hidden": true,
+      "name": "Unreal-Debug",
+      "configurePreset": "Unreal-Debug",
+      "configuration": "Debug",
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
         "rhs": "Windows"
       }
-    },
-    {
-      "name": "Unreal-Development",
-      "inherits": "unreal-build-base",
-      "configurePreset": "Unreal-Development",
-      "configuration": "RelWithDebInfo"
-    },
-    {
-      "name": "Unreal-Shipping",
-      "inherits": "unreal-build-base",
-      "configurePreset": "Unreal-Shipping",
-      "configuration": "Release"
     }
   ]
 }

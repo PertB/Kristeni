@@ -14,8 +14,8 @@ namespace Kristeni::Math
     template<typename T> struct TPoint2;
 
     // Forward declaration of concrete types
-    using FVector2d = Kristeni::Math::TVector2<double>;
+    using Vector2d = Kristeni::Math::TVector2<double>;
 
-    using FPoint2d = Kristeni::Math::TPoint2<double>;
+    using Point2d = Kristeni::Math::TPoint2<double>;
 
 }

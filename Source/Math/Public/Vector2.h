@@ -40,7 +40,7 @@ namespace Kristeni::Math
             return {X + V.X, Y + V.Y};
         }
 
-        TVector2<T> operator+=(const TVector2<T>& V)
+        TVector2<T>& operator+=(const TVector2<T>& V)
         {
             X += V.X, Y += V.Y;
             return *this;
@@ -51,7 +51,7 @@ namespace Kristeni::Math
             return {X - V.X, Y - V.Y};
         }
 
-        TVector2<T> operator-=(const TVector2<T>& V)
+        TVector2<T>& operator-=(const TVector2<T>& V)
         {
            X -= V.X, Y -= V.Y;
            return *this;
@@ -62,7 +62,12 @@ namespace Kristeni::Math
             return X == V.X && Y == V.Y;
         }
 
-        static void DiagnosticCheckNan()
+        [[nodiscard]] std::string ToString() const
+        {
+            return "(" + std::to_string(X) + ", " + std::to_string(Y) + ")";
+        }
+
+        void DiagnosticCheckNan() const
         {
             assert(!std::isnan(X) && !std::isnan(Y));
         }

@@ -24,26 +24,29 @@ namespace Kristeni::Math
     #define K_DOUBLE_EULERS_NUMBER		(2.7182818284590452353602874713526624977572)
     #define K_DOUBLE_GOLDEN_RATIO		(1.6180339887498948482045868343656381)
 
+    template<typename T>
+    inline constexpr T K_SMALL_NUMBER = static_cast<T>(K_DOUBLE_SMALL_NUMBER);
 
-    [[nodiscard]] inline bool IsNearlyZero(const float Value, const float Tolerance = K_FLOAT_SMALL_NUMBER)
+    template<>
+    inline constexpr float K_SMALL_NUMBER<float> = K_FLOAT_SMALL_NUMBER;
+
+    template<>
+    inline constexpr double K_SMALL_NUMBER<double> = K_DOUBLE_SMALL_NUMBER;
+
+
+    template<typename T>
+    [[nodiscard]] inline bool IsNearlyZero(const T Value, const T Tolerance = K_SMALL_NUMBER<T>)
     {
         return fabs(Value) <= Tolerance;
     }
 
-    [[nodiscard]] inline bool IsNearlyZero(const double Value, const double Tolerance = K_DOUBLE_SMALL_NUMBER)
-    {
-        return fabs(Value) <= Tolerance;
-    }
-
-    [[nodiscard]] inline bool IsNearlyEqual(const float Value1, const float Value2, const float Tolerance = K_FLOAT_SMALL_NUMBER)
+    template<typename T>
+    [[nodiscard]] inline bool IsNearlyEqual(const T Value1, const T Value2, const T Tolerance = K_SMALL_NUMBER<T>)
     {
         return fabs(Value1 - Value2) <= Tolerance;
     }
 
-    [[nodiscard]] inline bool IsNearlyEqual(const double Value1, const double Value2, const double Tolerance = K_DOUBLE_SMALL_NUMBER)
-    {
-        return fabs(Value1 - Value2) <= Tolerance;
-    }
+
 
 
 }
