@@ -6,6 +6,7 @@
 #pragma once
 #include <algorithm>
 #include <vector>
+#include <type_traits>
 
 #include "Logger.h"
 #include "Point2.h"
@@ -14,20 +15,22 @@ namespace Kristeni::Math::Algorithms
 {
 
     //TODO да си направя функция която проверява еднакви точки и ги премахва
-    template<typename T>
+    template<typename TPoint>
     void PreparePointsForSweep(
-        std::vector<TPoint2<T>>& OriginalPoints,
-        std::vector<TPoint2<T>*>& SortedPoints,
-        TPoint2<T>* Head,
-        TPoint2<T>* Tail,
-        T kPaddingFactor = 0.35f)
+        std::vector<TPoint>& OriginalPoints,
+        std::vector<TPoint*>& SortedPoints,
+        TPoint* Head,
+        TPoint* Tail,
+        float kPaddingFactor = 0.35f)
     {
 
-        T MinX = K_MAX<T>;
-        T MaxX = K_MIN<T>;
+        using TType = std::remove_cvref_t<decltype(OriginalPoints.front().X)>;
 
-        T MinY = K_MAX<T>;
-        T MaxY = K_MIN<T>;
+        TType MinX = K_MAX<TType>;
+        TType MaxX = K_MIN<TType>;
+
+        TType MinY = K_MAX<TType>;
+        TType MaxY = K_MIN<TType>;
 
 
         if (OriginalPoints.empty())
@@ -40,7 +43,7 @@ namespace Kristeni::Math::Algorithms
         SortedPoints.clear();
         SortedPoints.reserve(Size);
 
-        for (const auto& Point : OriginalPoints)
+        for (auto& Point : OriginalPoints)
         {
             if (Point.X > MaxX)
             {
@@ -65,19 +68,22 @@ namespace Kristeni::Math::Algorithms
 
         std::ranges::sort(SortedPoints, [](const auto& A, const auto& B)
         {
-            if (A.X < B.X)
+            if (A->Y < B->Y)
             {
                 return true;
             }
-            if (A.X > B.X)
+            if (A->Y == B->Y)
             {
-                return false;
+                if (A->X < B->X)
+                {
+                    return true;
+                }
             }
-            return A.Y < B.Y;
+            return false;
         });
 
-        T Dx = (MaxX- MinX) * kPaddingFactor;
-        T Dy = (MaxY - MinY) * kPaddingFactor;
+        TType Dx = (MaxX- MinX) * kPaddingFactor;
+        TType Dy = (MaxY - MinY) * kPaddingFactor;
 
         Head->X = SortedPoints[0]->X - Dx;
         Head->Y = SortedPoints[0]->Y - Dy;

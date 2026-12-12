@@ -6,6 +6,16 @@ add_library(Kristeni::Math ALIAS KristeniMath)
 target_sources(KristeniMath
         PRIVATE
         Private/Math.cpp
+
+        PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS Public
+        FILES
+        Public/MathFwd.h
+        Public/MathUtility.h
+        Public/Point2.h
+        Public/Vector2.h
+        Public/Algorithms/SortPointsForSweep.h
 )
 
 

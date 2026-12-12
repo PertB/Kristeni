@@ -29,18 +29,21 @@
         "strategy": "set"
       },
       "toolset": {
-        "value": "v145,host=x64,version=14.52",
+        "value": "v145,host=x64,version=14.50",
         "strategy": "set"
+      },
+      "installDir": "H:/UnrealProjects/KristeniUE5/Plugins/KristeniCore/ThirdParty/KristeniCore",
+      "cacheVariables": {
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
+        "CMAKE_MSVC_DEBUG_INFORMATION_FORMAT": "Embedded",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "/Od /Ob0 /DNDEBUG",
+        "KRISTENI_BUILD_TESTS": "OFF",
+        "KRISTENI_BUILD_SANDBOX": "OFF"
       },
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
         "rhs": "Windows"
-      },
-      "cacheVariables": {
-        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
-        "KRISTENI_BUILD_TESTS": "OFF",
-        "KRISTENI_BUILD_SANDBOX": "OFF"
       }
     }
   ],
@@ -53,7 +56,7 @@
     {
       "name": "Unreal-Debug",
       "configurePreset": "Unreal-Debug",
-      "configuration": "Debug",
+      "configuration": "RelWithDebInfo",
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
@@ -61,4 +64,5 @@
       }
     }
   ]
+
 }

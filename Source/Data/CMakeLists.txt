@@ -1,21 +1,27 @@
 
-
-add_library(KristeniData STATIC
-        Private/Data.cpp
-        Public/Data.h
-)
-
+add_library(KristeniData STATIC)
 add_library(Kristeni::Data ALIAS KristeniData)
 
-target_compile_features(KristeniData
+target_sources(KristeniData
+        PRIVATE
+        Private/Data.cpp
+
         PUBLIC
-        cxx_std_20
+        FILE_SET HEADERS
+        BASE_DIRS Public
+        FILES
+        Public/Data.h
 )
 
 target_include_directories(KristeniData
         PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Public>
-        $<INSTALL_INTERFACE:include>
+        $<INSTALL_INTERFACE:Include>
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/Private
+)
+
+target_compile_features(KristeniData
+        PUBLIC
+        cxx_std_20
 )

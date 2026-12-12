@@ -6,16 +6,26 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-
-
 add_subdirectory(Source/Core)
 add_subdirectory(Source/Data)
 add_subdirectory(Source/Math)
 
+install(
+        TARGETS
+        KristeniCore
+        KristeniData
+        KristeniMath
+
+        ARCHIVE
+        DESTINATION Lib/Win64
+
+        FILE_SET HEADERS
+        DESTINATION Include
+)
+
 if(KRISTENI_BUILD_SANDBOX)
     add_subdirectory(Source/Sandbox)
 endif()
-
 
 if(KRISTENI_BUILD_TESTS)
     enable_testing()
