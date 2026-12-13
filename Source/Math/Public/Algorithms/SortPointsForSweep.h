@@ -13,7 +13,6 @@
 
 namespace Kristeni::Math::Algorithms
 {
-
     //TODO да премахвам дублиращи точки за сега ще разчитам на коректен вход
     template<typename TPoint>
     void PreparePointsForSweep(
@@ -26,25 +25,32 @@ namespace Kristeni::Math::Algorithms
 
         using TType = std::remove_cvref_t<decltype(OriginalPoints.front().X)>;
 
-        TType MinX = K_MAX<TType>;
-        TType MaxX = K_MIN<TType>;
-
-        TType MinY = K_MAX<TType>;
-        TType MaxY = K_MIN<TType>;
-
-
-        if (OriginalPoints.empty())
+        if (OriginalPoints.size() < 3)
         {
-            LOG(SortPointsForSweep, Fatal, "OriginalPoints is empty");
-            throw std::invalid_argument("OriginalPoints is empty");
+            LOG(SortPointsForSweep, Fatal, "OriginalPoints have < 3 points");
+            throw std::invalid_argument("OriginalPoints have < 3 points");
         }
 
-        std::size_t Size = OriginalPoints.size();
+        std::size_t NumPoints = OriginalPoints.size();
         SortedPoints.clear();
-        SortedPoints.reserve(Size);
+        SortedPoints.reserve(NumPoints);
 
-        for (auto& Point : OriginalPoints)
+        const auto& FirstPoint = OriginalPoints[0];
+
+        SortedPoints.push_back(&OriginalPoints[0]);
+
+        TType MinX = FirstPoint.X;
+        TType MaxX = FirstPoint.X;
+
+        TType MinY = FirstPoint.Y;
+        TType MaxY = FirstPoint.Y;
+
+        size_t OverlapPoints = 0;
+
+        for (size_t Index = 1; Index < NumPoints; ++Index)
         {
+            Point2d& Point = OriginalPoints[Index];
+
             if (Point.X > MaxX)
             {
                 MaxX = Point.X;
@@ -62,24 +68,90 @@ namespace Kristeni::Math::Algorithms
                 MinY = Point.Y;
             }
 
-            SortedPoints.push_back(&Point);
+            size_t SortIndex = Index - 1 - OverlapPoints;
+
+            while (true)
+            {
+                Point2d* ComparePoint = SortedPoints[SortIndex];
+
+                if (Point.Y < ComparePoint->Y)
+                {
+                    if (SortIndex == 0)
+                    {
+                        SortedPoints.insert(SortedPoints.begin(), &Point);
+                        break;
+                    }
+
+                    --SortIndex;
+                    continue;
+                }
+
+                if (Point.Y == ComparePoint->Y)
+                {
+                    if (Point.X == ComparePoint->X)
+                    {
+                        ++OverlapPoints;
+                        break;
+                    }
+
+                    if (Point.X < ComparePoint->X)
+                    {
+                        if (SortIndex == 0)
+                        {
+                            SortedPoints.insert(SortedPoints.begin(), &Point);
+                            break;
+                        }
+
+                        --SortIndex;
+                        continue;
+                    }
+                }
+
+                SortedPoints.insert(SortedPoints.begin() + SortIndex + 1, &Point);
+                break;
+            };
+
         }
 
-        std::ranges::sort(SortedPoints, [](const auto& A, const auto& B)
-        {
-            if (A->Y < B->Y)
-            {
-                return true;
-            }
-            if (A->Y == B->Y)
-            {
-                if (A->X < B->X)
-                {
-                    return true;
-                }
-            }
-            return false;
-        });
+
+
+        // for (auto& Point : OriginalPoints)
+        // {
+        //     if (Point.X > MaxX)
+        //     {
+        //         MaxX = Point.X;
+        //     }
+        //     if (Point.X < MinX)
+        //     {
+        //         MinX = Point.X;
+        //     }
+        //     if (Point.Y > MaxY)
+        //     {
+        //         MaxY = Point.Y;
+        //     }
+        //     if (Point.Y < MinY)
+        //     {
+        //         MinY = Point.Y;
+        //     }
+        //
+        //     SortedPoints.push_back(&Point);
+        // }
+        //
+        // std::ranges::sort(SortedPoints, [](const auto& A, const auto& B)
+        // {
+        //     if (A->Y < B->Y)
+        //     {
+        //         return true;
+        //     }
+        //     if (A->Y == B->Y)
+        //     {
+        //         if (A->X < B->X)
+        //         {
+        //             return true;
+        //         }
+        //     }
+        //     return false;
+        // });
 
         TType Dx = (MaxX - MinX) * kPaddingFactor;
         TType Dy = (MaxY - MinY) * kPaddingFactor;

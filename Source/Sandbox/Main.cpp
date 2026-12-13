@@ -19,9 +19,22 @@ int main()
     Kristeni::Math::Point2d Head{0.0f, 0.0f};
     Kristeni::Math::Point2d Tail{0.0f, 0.0f};
 
+
+
     std::vector<Kristeni::Math::Point2d> Points;
 
     Kristeni::Tools::PointsGenerator::Generate2dPoints(Points, 10, 50);
+
+    std::vector<Kristeni::Math::Point2d> Points1
+    {
+        Kristeni::Math::Point2d(0, 0),
+        Kristeni::Math::Point2d(20, 20),
+        Kristeni::Math::Point2d(120, 20),
+        Kristeni::Math::Point2d(180, 80),
+
+    };
+
+
 
     std::vector<Kristeni::Math::Point2d*> SortedPoints;
 
