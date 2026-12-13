@@ -9,6 +9,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_subdirectory(Source/Core)
 add_subdirectory(Source/Data)
 add_subdirectory(Source/Math)
+add_subdirectory(ThirdParty/AdobePredicates)
+
+target_link_libraries(KristeniMath PUBLIC adobe::predicates)
 
 install(
         TARGETS
@@ -24,13 +27,13 @@ install(
 )
 
 option(
-        KRISTENI_BUILD_VISUALIZER
-        "Build the Kristeni visualizer"
+        KRISTENI_BUILD_TOOLS
+        "Build the Kristeni Tools"
         OFF
 )
 
-if(KRISTENI_BUILD_VISUALIZER)
-    add_subdirectory(Source/Visualizer)
+if(KRISTENI_BUILD_TOOLS)
+    add_subdirectory(Source/Tools)
 endif()
 
 if(KRISTENI_BUILD_SANDBOX)

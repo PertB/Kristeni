@@ -14,10 +14,12 @@
       "name": "Debug",
       "inherits": "base",
       "generator": "Ninja",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "KRISTENI_BUILD_TESTS": "ON",
-        "KRISTENI_BUILD_SANDBOX": "ON"
+        "KRISTENI_BUILD_SANDBOX": "ON",
+        "KRISTENI_BUILD_TOOLS": "ON"
       }
     },
 
@@ -31,9 +33,9 @@
       },
       "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
       "cacheVariables": {
-        "KRISTENI_BUILD_TESTS": "OFF",
-        "KRISTENI_BUILD_SANDBOX": "OFF",
-        "KRISTENI_BUILD_VISUALIZER": "ON"
+        "KRISTENI_BUILD_TESTS": "ON",
+        "KRISTENI_BUILD_SANDBOX": "ON",
+        "KRISTENI_BUILD_TOOLS": "ON"
       }
     },
 

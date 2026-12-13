@@ -14,7 +14,7 @@
 namespace Kristeni::Math::Algorithms
 {
 
-    //TODO да си направя функция която проверява еднакви точки и ги премахва
+    //TODO да премахвам дублиращи точки за сега ще разчитам на коректен вход
     template<typename TPoint>
     void PreparePointsForSweep(
         std::vector<TPoint>& OriginalPoints,
@@ -87,11 +87,10 @@ namespace Kristeni::Math::Algorithms
         LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx);
         LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy);
 
-
-        Head->X = SortedPoints[0]->X - Dx;
-        Head->Y = SortedPoints[0]->Y - Dy;
+        Head->X = MinX - Dx;
+        Head->Y = MinY - Dy;
 
         Tail->X = MaxX + Dx;
-        Tail->Y = SortedPoints[0]->Y - Dy;
+        Tail->Y = MinY - Dy;
     }
 }
