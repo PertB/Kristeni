@@ -13,9 +13,9 @@
 
 namespace Kristeni::Math::Algorithms
 {
-    //TODO да премахвам дублиращи точки за сега ще разчитам на коректен вход
+    //Готино е защото си го измислихме с Кристиана макар, че е O(n2) !!!да ги науча тея оценки
     template<typename TPoint>
-    void PreparePointsForSweep(
+    void PreparePointsForSweepKristiana(
         std::vector<TPoint>& OriginalPoints,
         std::vector<TPoint*>& SortedPoints,
         TPoint* Head,
@@ -110,48 +110,96 @@ namespace Kristeni::Math::Algorithms
                 SortedPoints.insert(SortedPoints.begin() + SortIndex + 1, &Point);
                 break;
             };
+        }
 
+        TType Dx = (MaxX - MinX) * kPaddingFactor;
+        TType Dy = (MaxY - MinY) * kPaddingFactor;
+
+        LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx);
+        LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy);
+
+        Head->X = MinX - Dx;
+        Head->Y = MinY - Dy;
+
+        Tail->X = MaxX + Dx;
+        Tail->Y = MinY - Dy;
+    }
+
+
+    // това би трябвало да е по бързо О(longN) да взема да ги науча тея оценки на логаритми
+    template<typename TPoint>
+    void PreparePointsForSweep(
+        std::vector<TPoint>& OriginalPoints,
+        std::vector<TPoint*>& SortedPoints,
+        TPoint* Head,
+        TPoint* Tail,
+        float kPaddingFactor = 0.35f)
+    {
+
+        using TType = std::remove_cvref_t<decltype(OriginalPoints.front().X)>;
+
+        if (OriginalPoints.size() < 3)
+        {
+            LOG(SortPointsForSweep, Fatal, "OriginalPoints have < 3 points");
+            throw std::invalid_argument("OriginalPoints have < 3 points");
+        }
+
+        std::size_t NumPoints = OriginalPoints.size();
+        SortedPoints.clear();
+        SortedPoints.reserve(NumPoints);
+
+        TType MinX = K_MAX<TType>;
+        TType MaxX = K_MIN<TType>;
+
+        TType MinY = K_MAX<TType>;
+        TType MaxY = K_MIN<TType>;
+
+
+        for (auto& Point : OriginalPoints)
+        {
+            if (Point.X > MaxX)
+            {
+                MaxX = Point.X;
+            }
+            if (Point.X < MinX)
+            {
+                MinX = Point.X;
+            }
+            if (Point.Y > MaxY)
+            {
+                MaxY = Point.Y;
+            }
+            if (Point.Y < MinY)
+            {
+                MinY = Point.Y;
+            }
+
+            SortedPoints.push_back(&Point);
         }
 
 
+        std::ranges::sort(SortedPoints, [](const auto& A, const auto& B)
+        {
+            if (A->Y < B->Y)
+            {
+                return true;
+            }
+            if (A->Y == B->Y)
+            {
+                if (A->X < B->X)
+                {
+                    return true;
+                }
+            }
+            return false;
+        });
 
-        // for (auto& Point : OriginalPoints)
-        // {
-        //     if (Point.X > MaxX)
-        //     {
-        //         MaxX = Point.X;
-        //     }
-        //     if (Point.X < MinX)
-        //     {
-        //         MinX = Point.X;
-        //     }
-        //     if (Point.Y > MaxY)
-        //     {
-        //         MaxY = Point.Y;
-        //     }
-        //     if (Point.Y < MinY)
-        //     {
-        //         MinY = Point.Y;
-        //     }
-        //
-        //     SortedPoints.push_back(&Point);
-        // }
-        //
-        // std::ranges::sort(SortedPoints, [](const auto& A, const auto& B)
-        // {
-        //     if (A->Y < B->Y)
-        //     {
-        //         return true;
-        //     }
-        //     if (A->Y == B->Y)
-        //     {
-        //         if (A->X < B->X)
-        //         {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // });
+        auto Duplicates = std::ranges::unique(SortedPoints.begin(), SortedPoints.end(), [](const auto& A, const auto& B)
+        {
+            return *A == *B;
+        });
+
+        SortedPoints.erase(Duplicates.begin(), Duplicates.end());
 
         TType Dx = (MaxX - MinX) * kPaddingFactor;
         TType Dy = (MaxY - MinY) * kPaddingFactor;
