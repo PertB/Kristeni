@@ -1,0 +1,3 @@
+[submodule "ThirdParty/AdobePredicates"]
+	path = ThirdParty/AdobePredicates
+	url = https://github.com/adobe/predicates.git
