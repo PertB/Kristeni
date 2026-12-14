@@ -37,11 +37,11 @@ option(
 )
 
 if(KRISTENI_BUILD_TOOLS)
-    add_subdirectory(Source/Tools)
+    add_subdirectory(Tools)
 endif()
 
 if(KRISTENI_BUILD_SANDBOX)
-    add_subdirectory(Source/Sandbox)
+    add_subdirectory(Sandbox)
 endif()
 
 if(KRISTENI_BUILD_TESTS)

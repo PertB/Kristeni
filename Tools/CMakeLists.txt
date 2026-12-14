@@ -9,10 +9,11 @@ add_library(KristeniTools STATIC
 add_library(Kristeni::Tools ALIAS KristeniTools)
 
 target_include_directories(KristeniTools PUBLIC
-        "${CMAKE_CURRENT_SOURCE_DIR}/Public"
+        "Public"
 )
 
-target_link_libraries(KristeniTools PRIVATE
+target_link_libraries(KristeniTools
+        PRIVATE
         Kristeni::Math
         hello_imgui::hello_imgui
         implot::implot
