@@ -13,4 +13,6 @@ target_sources(KristeniGeometry
         PUBLIC
         FILE_SET HEADERS
         BASE_DIRS Public
-        FILES Public/GeometryFwd.h)
+        FILES
+        Public/GeometryFwd.h
+        Public/Algorithms/SortPointsForSweep.h)

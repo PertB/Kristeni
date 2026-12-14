@@ -23,7 +23,7 @@ int main()
 
     std::vector<Kristeni::Math::Point2d> Points;
 
-    Kristeni::Tools::PointsGenerator::Generate2dPoints(Points, 10, 50);
+    Kristeni::Geometry::PointsGenerator::Generate2dPoints(Points, 10, 50);
 
     std::vector<Kristeni::Math::Point2d> Points1
     {
@@ -38,7 +38,7 @@ int main()
 
     std::vector<Kristeni::Math::Point2d*> SortedPoints;
 
-    Kristeni::Math::Algorithms::PreparePointsForSweep(Points, SortedPoints, &Head, &Tail);
+    Kristeni::Geometry::PreparePointsForSweep(Points, SortedPoints, &Head, &Tail);
 
     Kristeni::Tools::Visualizer::Show(SortedPoints, Head, Tail);
 

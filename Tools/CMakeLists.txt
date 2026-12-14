@@ -2,7 +2,7 @@ find_package(hello_imgui CONFIG REQUIRED)
 find_package(implot CONFIG REQUIRED)
 
 add_library(KristeniTools STATIC
-        Private/PointsGenerator.cpp
+        ../Source/Geometry/Private/PointsGenerator.cpp
         Private/Visualizer.cpp
 )
 
@@ -15,6 +15,7 @@ target_include_directories(KristeniTools PUBLIC
 target_link_libraries(KristeniTools
         PRIVATE
         Kristeni::Math
+        Kristeni::Geometry
         hello_imgui::hello_imgui
         implot::implot
 )

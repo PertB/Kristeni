@@ -12,7 +12,7 @@
 
 #include "MathFwd.h"
 
-namespace Kristeni::Tools
+namespace Kristeni::Geometry
 {
     class PointsGenerator
     {

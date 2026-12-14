@@ -5,7 +5,7 @@
 //
 #pragma once
 
-namespace KristeniTools
+namespace Kristeni::Geometry
 {
     class PolygonsGenerator
     {

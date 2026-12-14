@@ -11,7 +11,7 @@
 #include "Logger.h"
 #include "Point2.h"
 
-namespace Kristeni::Math::Algorithms
+namespace Kristeni::Geometry
 {
     //Готино е защото си го измислихме с Кристиана макар, че е O(n2) !!!да ги науча тея оценки
     template<typename TPoint>

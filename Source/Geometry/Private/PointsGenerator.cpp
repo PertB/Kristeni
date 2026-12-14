@@ -9,7 +9,7 @@
 
 #include "Point2.h"
 
-namespace Kristeni::Tools
+namespace Kristeni::Geometry
 {
     void PointsGenerator::Generate2dPoints(
     std::vector<Kristeni::Math::Point2d>& Points,
