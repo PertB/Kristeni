@@ -1,0 +1,19 @@
+{
+  "packages": [
+{
+  "SPDXID" : "SPDXRef-resource-0",
+  "checksums" : 
+  [
+    {
+      "algorithm" : "SHA512",
+      "checksumValue" : "9da33a6c094fd2149c97706671b8be7c5cc389b2662fcee0dece01c94ccec29ea2cc7f3cc477ab84402c2c0ce3a4804c9743501251c19b213c95be1869872242"
+    }
+  ],
+  "copyrightText" : "NOASSERTION",
+  "downloadLocation" : "git+https://github.com/epezent/implot@v1.1",
+  "licenseConcluded" : "NOASSERTION",
+  "licenseDeclared" : "NOASSERTION",
+  "name" : "epezent/implot"
+}
+  ]
+}

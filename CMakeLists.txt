@@ -10,7 +10,6 @@ add_subdirectory(Source/Core)
 add_subdirectory(Source/Data)
 add_subdirectory(Source/Math)
 add_subdirectory(Source/Geometry)
-add_subdirectory(Source/Cdt)
 add_subdirectory(ThirdParty/AdobePredicates)
 
 target_link_libraries(KristeniMath PUBLIC adobe::predicates)
@@ -21,7 +20,6 @@ install(
         KristeniData
         KristeniMath
         KristeniGeometry
-        KristeniCdt
 
         ARCHIVE
         DESTINATION Lib/Win64

@@ -54,7 +54,7 @@ namespace Kristeni::Math
     }
 
     template<typename T>
-    [[nodiscard]] inline constexpr TPoint2<T> operator-(const TPoint2<T>& P, const TPoint2<T>& V) noexcept
+    [[nodiscard]] inline constexpr TPoint2<T> operator-(const TPoint2<T>& P, const TVector2<T>& V) noexcept
     {
         return {P.X - V.X, P.Y - V.Y};
     }

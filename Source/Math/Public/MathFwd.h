@@ -5,6 +5,8 @@
 //
 #pragma once
 
+#include "Point2.h"
+#include "Vector2.h"
 
 namespace Kristeni::Math
 {

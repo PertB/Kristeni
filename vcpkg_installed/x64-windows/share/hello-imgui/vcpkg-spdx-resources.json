@@ -1,0 +1,19 @@
+{
+  "packages": [
+{
+  "SPDXID" : "SPDXRef-resource-0",
+  "checksums" : 
+  [
+    {
+      "algorithm" : "SHA512",
+      "checksumValue" : "6ffefe08b0c3d3c5ae75dda7aa6da1ac9c3334e58b159627079fadb0188becce1af598b4a00f694ba84c6509a5d21313cd8b1636e12893fa5d37040aa1483545"
+    }
+  ],
+  "copyrightText" : "NOASSERTION",
+  "downloadLocation" : "git+https://github.com/pthom/hello_imgui@v1.93.100",
+  "licenseConcluded" : "NOASSERTION",
+  "licenseDeclared" : "NOASSERTION",
+  "name" : "pthom/hello_imgui"
+}
+  ]
+}

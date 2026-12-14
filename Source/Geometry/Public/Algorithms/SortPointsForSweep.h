@@ -49,7 +49,7 @@ namespace Kristeni::Geometry
 
         for (size_t Index = 1; Index < NumPoints; ++Index)
         {
-            Point2d& Point = OriginalPoints[Index];
+            Kristeni::Math::Point2d& Point = OriginalPoints[Index];
 
             if (Point.X > MaxX)
             {
@@ -72,7 +72,7 @@ namespace Kristeni::Geometry
 
             while (true)
             {
-                Point2d* ComparePoint = SortedPoints[SortIndex];
+                Kristeni::Math::Point2d* ComparePoint = SortedPoints[SortIndex];
 
                 if (Point.Y < ComparePoint->Y)
                 {

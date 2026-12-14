@@ -9,8 +9,6 @@
 #include <cmath>
 #include <limits>
 
-namespace Kristeni::Math
-{
     #define K_FLOAT_PI 					(3.1415926535897932f)
     #define K_FLOAT_SMALL_NUMBER		(1.e-8f)
     #define K_FLOAT_KINDA_SMALL_NUMBER	(1.e-4f)
@@ -27,7 +25,7 @@ namespace Kristeni::Math
     #define K_DOUBLE_GOLDEN_RATIO		(1.6180339887498948482045868343656381)
 
     template<typename T>
-    inline constexpr T K_SMALL_NUMBER = static_cast<T>(K_DOUBLE_SMALL_NUMBER);
+    inline constexpr T K_SMALL_NUMBER = static_cast<T>(K_FLOAT_SMALL_NUMBER);
 
     template<>
     inline constexpr float K_SMALL_NUMBER<float> = K_FLOAT_SMALL_NUMBER;
@@ -41,7 +39,8 @@ namespace Kristeni::Math
     template<typename T>
     inline constexpr T K_MIN = std::numeric_limits<T>::lowest();
 
-
+namespace Kristeni::Math
+{
 
     template<typename T>
     [[nodiscard]] inline bool IsNearlyZero(const T Value, const T Tolerance = K_SMALL_NUMBER<T>)

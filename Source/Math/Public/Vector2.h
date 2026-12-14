@@ -6,6 +6,9 @@
 #pragma once
 
 #include <type_traits>
+#include <math.h>
+
+#include "MathUtility.h"
 
 namespace Kristeni::Math
 {
@@ -32,6 +35,43 @@ namespace Kristeni::Math
         [[nodiscard]] T Dot(const TVector2<T>& V) const
         {
             return {X * V.X + Y * V.Y};
+        }
+
+        [[nodiscard]] T Length()
+        {
+            return std::sqrt(X * X + Y * Y);
+        }
+
+        [[nodiscard]] T LengthSqrt()
+        {
+            return X * X + Y * Y;
+        }
+
+        [[nodiscard]] bool Normalize(T Tolerance = K_SMALL_NUMBER<T>)
+        {
+            const T SquareSum = X * X + Y * Y;
+            if (SquareSum > Tolerance)
+            {
+                const T Scale = 1 / std::sqrt(SquareSum);
+                X *= Scale;
+                Y *= Scale;
+                return true;
+            }
+            X = 0;
+            Y = 0;
+            return false;
+        }
+
+        [[nodiscard]] TVector2<T> GetSafeNormal(T Tolerance = K_SMALL_NUMBER<T>)
+        {
+            const T SquareSum = X * X + Y * Y;
+            if (SquareSum > Tolerance)
+            {
+                const T Scale = 1 / std::sqrt(SquareSum);
+                return TVector2<T>(X * Scale, Y * Scale);
+            }
+
+            return TVector2<T>(0.0f, 0.0f);
         }
 
 

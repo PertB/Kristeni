@@ -1,3 +1,4 @@
+
 add_library(KristeniGeometry STATIC)
 add_library(Kristeni::Geometry ALIAS KristeniGeometry)
 
@@ -15,4 +16,6 @@ target_sources(KristeniGeometry
         BASE_DIRS Public
         FILES
         Public/GeometryFwd.h
-        Public/Algorithms/SortPointsForSweep.h)
+        Public/Segment2.h
+        Public/Algorithms/SortPointsForSweep.h
+        Public/PointsGenerator/PointsGenerator.h)

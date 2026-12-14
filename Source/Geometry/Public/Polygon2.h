@@ -5,7 +5,6 @@
 //
 #pragma once
 #include <vector>
-#include "GeometryFwd.h"
 #include "Point2.h"
 
 
