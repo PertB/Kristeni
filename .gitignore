@@ -241,3 +241,5 @@ pip-wheel-metadata/
 
 # Jupyter
 .ipynb_checkpoints/
+
+/vcpkg_installed/
