@@ -53,6 +53,14 @@ namespace Kristeni::Geometry
 
         const Math::TPoint2<T>& GetEnd() const noexcept { return End; }
 
+        void Rotate90CW()
+        {
+            Kristeni::Math::TVector2<T> Direction = End - Start;
+           // End =
+
+
+        }
+
 
         SegmentIntersectionType Intersect(const TSegment2<T>& Other) const noexcept
         {
@@ -88,15 +96,5 @@ namespace Kristeni::Geometry
 
             return SegmentIntersectionType::Intersecting;
         }
-
-
-
-
-
-
-
-
     };
-
-
 }

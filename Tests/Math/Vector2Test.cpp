@@ -102,6 +102,69 @@ TEST(Vector2Test, Dot)
     EXPECT_DOUBLE_EQ(C, -11.59);
 }
 
+TEST(Vector2Test, Rotate90CW)
+{
+    Kristeni::Math::TVector2<double> V(3.1, 2.0);
+
+    V.Rotate90CW();
+
+    EXPECT_DOUBLE_EQ(V.X, -2.0);
+    EXPECT_DOUBLE_EQ(V.Y, +3.1);
+}
+
+TEST(Vector2Test, Rotate90CCW)
+{
+    Kristeni::Math::TVector2<double> V(31.1, 21.0);
+
+    V.Rotate90CCW();
+
+    EXPECT_DOUBLE_EQ(V.X, 21.0);
+    EXPECT_DOUBLE_EQ(V.Y, -31.1);
+}
+
+TEST(Vector2Test, GetSafeRotate90CW)
+{
+    Kristeni::Math::TVector2<double> V(3.1, 2.0);
+
+    Kristeni::Math::TVector2<double> RV = V.GetSafeRotate90CW();
+
+    EXPECT_DOUBLE_EQ(RV.X, -2.0);
+    EXPECT_DOUBLE_EQ(RV.Y, +3.1);
+}
+
+TEST(Vector2Test, GetSafeRotate90CCW)
+{
+    Kristeni::Math::TVector2<double> V(31.1, 21.0);
+
+    Kristeni::Math::TVector2<double> RV = V.GetSafeRotate90CCW();
+
+    EXPECT_DOUBLE_EQ(RV.X, 21.0);
+    EXPECT_DOUBLE_EQ(RV.Y, -31.1);
+}
+
+TEST(Vector2Test, Normalize)
+{
+    Kristeni::Math::TVector2<double> V(3, 2);
+
+    bool bValid = V.Normalize();
+
+    EXPECT_TRUE(bValid);
+    EXPECT_NEAR(V.X, 0.8320502943378437, K_DOUBLE_SMALL_NUMBER);
+    EXPECT_NEAR(V.Y, 0.5547001962252291, K_DOUBLE_SMALL_NUMBER);
+}
+
+TEST(Vector2Test, GetSafeNormal)
+{
+    Kristeni::Math::TVector2<double> V(3, 2);
+
+    Kristeni::Math::TVector2<double> N = V.GetSafeNormal();
+
+    EXPECT_NEAR(N.X, 0.8320502943378437, K_DOUBLE_SMALL_NUMBER);
+    EXPECT_NEAR(N.Y, 0.5547001962252291, K_DOUBLE_SMALL_NUMBER);
+}
+
+
+
 
 
 

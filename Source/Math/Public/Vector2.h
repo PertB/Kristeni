@@ -47,6 +47,62 @@ namespace Kristeni::Math
             return X * X + Y * Y;
         }
 
+        /*
+                             +X
+                              ^
+                              |
+                              |       * (3, 2)
+                              |      /
+                              |     /
+              (2, -3) *       |    /
+                       \      |   /
+                        \     |  /
+                          \   | /
+                            \ |/
+    --------------------------O------------------------> +Y
+                              | \
+                              |   \
+                              |     \
+                              |       \
+                              |         * (-2, 3)
+                              |
+                              |
+
+    Original:              ( X,  Y)
+    Clockwise 90 deg:      (-Y,  X)
+    Counterclockwise 90:   ( Y, -X)
+
+    Example:
+    Original:              ( 3,  2)
+    Clockwise:             (-2,  3)
+    Counterclockwise:      ( 2, -3)
+*/
+
+        void Rotate90CW()
+        {
+            T TempX = this->X;
+            this->X = -this->Y;
+            Y = TempX;
+        }
+
+        void Rotate90CCW()
+        {
+            T TempX = this->X;
+            this->X = this->Y;
+            Y = -TempX;
+        }
+
+
+        TVector2<T> GetSafeRotate90CW()
+        {
+            return TVector2<T>(-Y, X);
+        }
+
+        TVector2<T> GetSafeRotate90CCW()
+        {
+            return TVector2<T>(Y, -X);
+        }
+
         [[nodiscard]] bool Normalize(T Tolerance = K_SMALL_NUMBER<T>)
         {
             const T SquareSum = X * X + Y * Y;
