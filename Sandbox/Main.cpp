@@ -9,7 +9,7 @@
 #include "Logger.h"
 #include "MathFwd.h"
 #include "Point2.h"
-#include "PointsGenerator/PointsGenerator.h"
+#include "PointsGenerator.h"
 #include "Algorithms/SortPointsForSweep.h"
 
 
@@ -20,7 +20,7 @@ int main()
 
     std::vector<Kristeni::Math::TPoint2<double>> Points;
 
-    Kristeni::Geometry::TPointsGenerator<double>::GeneratePoints(Points, 10, 50);
+    Kristeni::Math::TPointsGenerator<double>::GeneratePoints(Points, 10, 50);
 
     std::vector<Kristeni::Math::Point2d> Points1
     {
@@ -33,7 +33,7 @@ int main()
 
     std::vector<Kristeni::Math::Point2d*> SortedPoints;
 
-    Kristeni::Geometry::PreparePointsForSweep(Points, SortedPoints, &Head, &Tail);
+    Kristeni::Geometry::SortPointsForSweep(Points, SortedPoints, &Head, &Tail);
 
     Kristeni::Tools::Visualizer::Show(SortedPoints, Head, Tail);
 

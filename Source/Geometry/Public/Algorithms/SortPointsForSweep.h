@@ -16,7 +16,7 @@ namespace Kristeni::Geometry
 {
     //Готино е защото си го измислихме с Кристиана макар, че е O(n2) !!!да са науча да оценям алгоритми а не да разчитам на AI
     template<typename TPoint>
-    void PreparePointsForSweepKristiana(
+    void SortPointsForSweepKristiana(
         std::vector<TPoint>& OriginalPoints,
         std::vector<TPoint*>& SortedPoints,
         TPoint* Head,
@@ -115,8 +115,8 @@ namespace Kristeni::Geometry
         TType Dx = (MaxX - MinX) * kPaddingFactor;
         TType Dy = (MaxY - MinY) * kPaddingFactor;
 
-        K_DEBUG(LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx));
-        K_DEBUG(LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy));
+        // K_DEBUG(LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx));
+        // K_DEBUG(LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy));
 
         Head->X = MinX - Dx;
         Head->Y = MinY - Dy;
@@ -128,7 +128,7 @@ namespace Kristeni::Geometry
 
     //TODO това би трябвало да е по бързо О(longN) !!!да са науча да оценям алгоритми а не да разчитам на AI
     template<typename TPoint>
-    void PreparePointsForSweep(
+    void SortPointsForSweep(
         std::vector<TPoint>& OriginalPoints,
         std::vector<TPoint*>& SortedPoints,
         TPoint* Head,
@@ -204,8 +204,8 @@ namespace Kristeni::Geometry
         TType Dx = (MaxX - MinX) * kPaddingFactor;
         TType Dy = (MaxY - MinY) * kPaddingFactor;
 
-        LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx);
-        LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy);
+       // LOG(SortPointsForSweep, Log, "MinX {} MaxX {} Dx {}", MinX, MaxX, Dx);
+       // LOG(SortPointsForSweep, Log, "MinY {} MaxY {} Dy {}", MinY, MaxY, Dy);
 
         Head->X = MinX - Dx;
         Head->Y = MinY - Dy;

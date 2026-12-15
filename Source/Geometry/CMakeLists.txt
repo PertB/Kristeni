@@ -17,5 +17,5 @@ target_sources(KristeniGeometry
         FILES
         Public/GeometryFwd.h
         Public/Segment2.h
-        Public/Algorithms/SortPointsForSweep.h
-        Public/PointsGenerator/PointsGenerator.h)
+        Public/Validator.h
+        Public/Algorithms/SortPointsForSweep.h)

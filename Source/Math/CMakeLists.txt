@@ -17,6 +17,7 @@ target_sources(KristeniMath
         Public/MathUtility.h
         Public/Point2.h
         Public/Vector2.h
+        Public/PointsGenerator.h
 
 )
 

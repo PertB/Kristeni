@@ -22,6 +22,8 @@ add_executable(KristeniTests
         Math/Vector2Test.cpp
         Math/MathUtilityTest.cpp
         Geometry/Segment2Test.cpp
+        Geometry/ValidatorTest.cpp
+        Geometry/SortForSweepTest.cpp
 )
 
 target_link_libraries(KristeniTests

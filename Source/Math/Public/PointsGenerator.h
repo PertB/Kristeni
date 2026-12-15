@@ -8,14 +8,13 @@
 #include <cstdint>
 #include <cstdlib>
 #include <random>
-
 #include <vector>
 
 #include "MathFwd.h"
 
 
 
-namespace Kristeni::Geometry
+namespace Kristeni::Math
 {
 
 
@@ -28,14 +27,10 @@ namespace Kristeni::Geometry
 
         static void GeneratePoints(
             std::vector<Kristeni::Math::TPoint2<T>>& Points,
-            size_t NumPoints = 100,
-            int CoordLimit = 100,
-            bool bOverlapPoints = true)
+            const uint32_t NumPoints = 100,
+            const int CoordLimit = 100,
+            const bool bOverlapPoints = true)
         {
-            if (NumPoints <= 3)
-            {
-                NumPoints = 3;
-            }
 
             Points.clear();
             Points.reserve(NumPoints);
