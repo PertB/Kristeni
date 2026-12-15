@@ -49,7 +49,6 @@ TEST(Segment2Test, IntersectionTrue)
     const Kristeni::Geometry::SegmentIntersectionType IntersectionType = Segment1.Intersect(Segment2);
 
     EXPECT_EQ(IntersectionType, Kristeni::Geometry::SegmentIntersectionType::Intersecting);
-
 }
 
 TEST(Segment2Test, IntersectionFalse)

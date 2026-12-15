@@ -14,8 +14,5 @@ namespace Kristeni::Math
         TPoint2<T> Origin;
 
         TVector2<T> Direction;
-
     };
-
-
 }
