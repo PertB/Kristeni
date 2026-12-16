@@ -1,5 +1,6 @@
 
-add_library(KristeniGeometry STATIC)
+add_library(KristeniGeometry STATIC
+        Public/Predicates.h)
 add_library(Kristeni::Geometry ALIAS KristeniGeometry)
 
 target_link_libraries(KristeniGeometry

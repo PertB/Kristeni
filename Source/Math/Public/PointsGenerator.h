@@ -6,7 +6,6 @@
 #pragma once
 
 #include <cstdint>
-#include <cstdlib>
 #include <random>
 #include <vector>
 
@@ -16,8 +15,6 @@
 
 namespace Kristeni::Math
 {
-
-
     template<typename T>
     class TPointsGenerator
     {

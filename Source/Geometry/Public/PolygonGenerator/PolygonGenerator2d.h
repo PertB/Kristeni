@@ -4,20 +4,22 @@
 // Created by Stoyan Dimitrov on 2026-12-14.
 //
 #pragma once
+#include "GeometryFwd.h"
+#include "PointsGenerator.h"
 
 namespace Kristeni::Geometry
 {
 
-    template<typename T>
-    class PolygonGenerator
+    class PolygonGenerator2d
     {
 
+
+        Polygon2d Polygon {};
+
     public:
-        PolygonGenerator() = default;
+        PolygonGenerator2d() = default;
 
-        static void GeneratePolygon2(size_t NumPoints = 100, int CoordLimit = 100)
-        {
-
+        void GeneratePolygon2d(uint32_t NumPoints = 100, int CoordLimit = 100);
 
 
 
@@ -28,7 +30,8 @@ namespace Kristeni::Geometry
 
 
 
-        }
+
+
 
 
 
@@ -39,5 +42,6 @@ namespace Kristeni::Geometry
 
 
     };
+
 
 }
