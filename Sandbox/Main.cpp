@@ -15,27 +15,39 @@
 
 int main()
 {
-    Kristeni::Math::Point2d Head{0.0f, 0.0f};
-    Kristeni::Math::Point2d Tail{0.0f, 0.0f};
+    // Kristeni::Math::Point2d Head{0.0f, 0.0f};
+    // Kristeni::Math::Point2d Tail{0.0f, 0.0f};
+    //
+    // std::vector<Kristeni::Math::TPoint2<double>> Points;
+    //
+    // Kristeni::Math::TPointsGenerator<double>::GeneratePoints(Points, 10, 50);
+    //
+    // std::vector<Kristeni::Math::Point2d> Points1
+    // {
+    //     Kristeni::Math::Point2d(0, 0),
+    //     Kristeni::Math::Point2d(20, 20),
+    //     Kristeni::Math::Point2d(120, 20),
+    //     Kristeni::Math::Point2d(180, 80),
+    //
+    // };
+    //
+    // std::vector<Kristeni::Math::Point2d*> SortedPoints;
+    //
+    // Kristeni::Geometry::SortPointsForSweep(Points, SortedPoints, &Head, &Tail);
+    //
+    // Kristeni::Tools::Visualizer::ShowPoints2d(SortedPoints, Head, Tail);
 
-    std::vector<Kristeni::Math::TPoint2<double>> Points;
+    Kristeni::Math::Point2d A{0.0f, 0.0f};
+    Kristeni::Math::Point2d B{0.0f, 100.0f};
+    Kristeni::Math::Point2d C{50.0f, 100.0f};
 
-    Kristeni::Math::TPointsGenerator<double>::GeneratePoints(Points, 10, 50);
+    Kristeni::Geometry::Polygon2d Polygon;
+    Polygon.Reserve(3);
+    Polygon.AddPoint(A);
+    Polygon.AddPoint(B);
+    Polygon.AddPoint(C);
 
-    std::vector<Kristeni::Math::Point2d> Points1
-    {
-        Kristeni::Math::Point2d(0, 0),
-        Kristeni::Math::Point2d(20, 20),
-        Kristeni::Math::Point2d(120, 20),
-        Kristeni::Math::Point2d(180, 80),
-
-    };
-
-    std::vector<Kristeni::Math::Point2d*> SortedPoints;
-
-    Kristeni::Geometry::SortPointsForSweep(Points, SortedPoints, &Head, &Tail);
-
-    Kristeni::Tools::Visualizer::Show(SortedPoints, Head, Tail);
+    Kristeni::Tools::Visualizer::ShowPolygon2d(Polygon);
 
     return 0;
 }

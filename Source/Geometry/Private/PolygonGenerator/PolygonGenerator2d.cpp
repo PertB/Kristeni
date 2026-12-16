@@ -5,9 +5,7 @@
 //
 
 #include "PolygonGenerator/PolygonGenerator2d.h"
-
 #include "Predicates.h"
-
 
 namespace Kristeni::Geometry
 {
@@ -54,6 +52,8 @@ namespace Kristeni::Geometry
 
                 Може би трябва всеки сегмент който е пресече да се разделя да се добавя точка и взависимост от къде идва пресичащия сегмент едната половина се връзва с него другата с предишния сегмент ...
             */
+
+
 
 
         }
